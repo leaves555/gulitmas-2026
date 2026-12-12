@@ -50,6 +50,7 @@ body {
   color: var(--snow); padding: 0.5rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
 }
 .btn:hover { background: rgba(247,243,255,0.14); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-primary { background: var(--orange); border-color: var(--orange); color: #fff; }
 .btn-primary:hover { background: #ff7226; }
 

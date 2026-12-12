@@ -98,10 +98,13 @@
   });
 
   btnShake.addEventListener("click", () => {
+    if (btnShake.disabled) return;
     shake = 12;
     chime(329.63, 0.3);
     toast.textContent = "Snowglobe shaken! Blizzard swirling!";
     addSparkle(5);
+    btnShake.disabled = true;
+    setTimeout(() => { btnShake.disabled = false; }, 2000);
   });
 
   btnFireworks.addEventListener("click", () => {
