@@ -1,0 +1,33 @@
+name: Guildmas Stop D - Stale Branch Elf
+
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  stale-branch-elf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (all branches)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Stale Branch Elf
+        run: |
+          python3 automation/stale_branch_elf.py --repo . --days 30 --out STALE_BRANCH_REPORT.md
+          cat STALE_BRANCH_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: stale-branch-report
+          path: STALE_BRANCH_REPORT.md

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snowglobe Skyline · Guildmas Stop O</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="hud">
+    <div>
+      <span class="badge">STOP O · SKYLINE EDITION</span>
+      <h1>Snowglobe Skyline</h1>
+      <p class="subtitle">Light up the gingerbread towers, launch fireworks, and shake the snowglobe.</p>
+    </div>
+    <div class="hud-right">
+      <div class="meter-box">
+        <div class="meter-label"><span>Skyline Sparkle</span><span id="sparkle-pct">0%</span></div>
+        <div class="meter-bar"><div id="sparkle-fill" class="meter-fill"></div></div>
+      </div>
+      <div class="controls">
+        <button id="btn-shake" class="btn btn-primary">Shake Snowglobe</button>
+        <button id="btn-fireworks" class="btn">Fireworks</button>
+        <button id="btn-sound" class="btn">Sound: On</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="toast" class="toast" role="status" aria-live="polite">Welcome! Click any tower to light its windows.</div>
+    <div id="spark-layer" class="spark-layer"></div>
+
+    <section class="skyline" aria-label="Gingerbread skyline">
+      <article class="tower t1" data-name="Frosting Tower" data-note="Piped icing spires reach the clouds!"><div class="cap"></div><div class="shaft"></div><span class="tag">Frosting Tower</span></article>
+      <article class="tower t2" data-name="Gumdrop Hotel" data-note="Every room has a gumdrop view!"><div class="cap"></div><div class="shaft"></div><span class="tag">Gumdrop Hotel</span></article>
+      <article class="tower t3" data-name="Droid Control Spire" data-note="All Droids reporting for the night shift!"><div class="cap"></div><div class="shaft"></div><span class="tag">Droid Spire</span></article>
+      <article class="tower t4" data-name="Candy Cane Exchange" data-note="Peppermint futures are up 12%!"><div class="cap"></div><div class="shaft"></div><span class="tag">Cane Exchange</span></article>
+      <article class="tower t5" data-name="Cocoa Library" data-note="Quiet reading with marshmallows."><div class="cap"></div><div class="shaft"></div><span class="tag">Cocoa Library</span></article>
+    </section>
+    <div class="ground"></div>
+  </main>
+
+  <footer class="footer">
+    <span>12 Days of Guildmas · Stop O</span>
+    <span id="stats">Lit: 0/5 · Fireworks: 0</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
